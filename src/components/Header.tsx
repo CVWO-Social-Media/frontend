@@ -44,17 +44,36 @@ export default function Header() {
                     }}
                 />
             </Box>
-            <Link
-                href="/"
-                underline="none"
+            <Box
                 sx={{
-                    color: "#1976D2",
-                    fontSize: 14,
-                    fontWeight: 500,
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 3,
                 }}
             >
-                    Home
-            </Link>
+                <Link
+                    href="/"
+                    underline="none"
+                    sx={{
+                        color: "primary.main",
+                        fontSize: 14,
+                        fontWeight: 500,
+                    }}
+                >
+                        Home
+                </Link>
+                <Link
+                    href="/signup"
+                    underline="none"
+                    sx={{
+                        color: "text.primary",
+                        fontSize: 14,
+                        fontWeight: 500,
+                    }}            
+                >
+                    Sign Up
+                </Link>
+            </Box>
         </Toolbar>
     </AppBar>
   );
