@@ -3,6 +3,7 @@ import Header from "../components/Header";
 import { Route, Routes } from "react-router-dom";
 import HomePage from "../pages/HomePage";
 import SignUpPage from "../pages/SignUpPage";
+import SignInPage from "../pages/SignInPage";
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />}></Route>
         <Route path="/signup" element={<SignUpPage />}></Route>
+        <Route path="/signin" element={<SignInPage />}></Route>
       </Routes>
     </Box>
   );

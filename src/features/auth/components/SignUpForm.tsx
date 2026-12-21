@@ -104,7 +104,7 @@ export default function SignUpForm() {
 
             <Typography variant="body2" align="center">
                 Already have an account?{" "}
-                <Link component={RouterLink} to="/sign-in">
+                <Link component={RouterLink} to="/signin">
                     Sign In
                 </Link>
             </Typography>
