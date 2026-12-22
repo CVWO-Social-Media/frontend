@@ -73,6 +73,18 @@ export default function Header() {
                 >
                     Sign Up
                 </Link>
+
+                <Link
+                    href="/signin"
+                    underline="none"
+                    sx={{
+                        color: "text.primary",
+                        fontSize: 14,
+                        fontWeight: 500,
+                    }}            
+                >
+                    Sign In
+                </Link>
             </Box>
         </Toolbar>
     </AppBar>
