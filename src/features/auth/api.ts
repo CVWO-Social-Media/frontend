@@ -49,3 +49,31 @@ export async function signIn(data: SignInRequest): Promise<User> {
 
     return response.json();
 }
+
+export async function signOut(): Promise<void> {
+    const response = await fetch("/api/v1/auth/signout", {
+        method: "POST",
+        credentials: "include",
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to sign out.");
+    }
+}
+
+export async function getCurrentUser(): Promise<User | null> {
+    const response = await fetch("/api/v1/auth/me", {
+        method: "GET",
+        credentials: "include",
+    });
+
+    if (response.status === 401) {
+        return null;
+    }
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch current user.");
+    }
+
+    return response.json();
+}

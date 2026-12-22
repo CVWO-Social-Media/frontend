@@ -12,3 +12,8 @@ export interface User {
     id: number;
     username: string;
 };
+
+export interface AuthState {
+    user: User | null;
+    status: "idle" | "loading" | "ready" | "error";
+}

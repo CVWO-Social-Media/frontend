@@ -12,8 +12,12 @@ import {
 
 import { signIn } from "../api";
 
+import { useAppDispatch } from "../../../app/hooks";
+import { setUser } from "../authSlice";
+
 export default function SignInForm() {
     const navigate = useNavigate()
+    const dispatch = useAppDispatch();
 
     const [username, setUsername] = useState("")
     const [password, setPassword] = useState("")
@@ -34,10 +38,13 @@ export default function SignInForm() {
         setLoading(true);
         
         try {
-            await signIn({
+            const user = await signIn({
                 username: normalizedUsername,
                 password,
             });
+
+            dispatch(setUser(user));
+
             navigate("/", { replace: true});
         } catch (err) {
             setError(err instanceof Error ? err.message : "Sign in failed.");

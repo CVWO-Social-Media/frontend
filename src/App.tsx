@@ -1,9 +1,9 @@
 import { Box } from "@mui/material";
-import Header from "../components/Header";
+import Header from "./components/Header/Header";
 import { Route, Routes } from "react-router-dom";
-import HomePage from "../pages/HomePage";
-import SignUpPage from "../pages/SignUpPage";
-import SignInPage from "../pages/SignInPage";
+import HomePage from "./pages/HomePage";
+import SignUpPage from "./pages/SignUpPage";
+import SignInPage from "./pages/SignInPage";
 
 export default function App() {
   return (

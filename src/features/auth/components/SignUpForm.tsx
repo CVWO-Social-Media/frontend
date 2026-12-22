@@ -50,7 +50,7 @@ export default function SignUpForm() {
                 username: normalizedUsername,
                 password,
             });
-            navigate("/sign-in");
+            navigate("/signin");
         } catch (err) {
             setError(err instanceof Error ? err.message : "Sign up failed.");
         } finally {
