@@ -11,7 +11,7 @@ import { Link } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
 import { fetchCurrentUser } from "../../features/auth/authSlice";
 
-import GuestActions from "./GuesActions";
+import GuestActions from "./GuestActions";
 import AuthenticatedActions from "./AuthenticatedActions";
 
 import logo from "../../assets/logo.png";
