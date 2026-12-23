@@ -11,6 +11,7 @@ export interface SignInRequest {
 export interface User {
     id: number;
     username: string;
+    isSuperAdmin: boolean;
 };
 
 export interface AuthState {

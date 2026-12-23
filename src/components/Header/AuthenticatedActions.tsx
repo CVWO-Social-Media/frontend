@@ -1,9 +1,12 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState, type MouseEvent } from "react";
+import { Route, Link as RouterLink, useNavigate } from "react-router-dom";
 
 import {
     Avatar,
     Button,
+    IconButton,
+    Menu,
+    MenuItem,
     Stack,
     Typography,
 } from "@mui/material";
@@ -23,8 +26,19 @@ export default function AuthenticatedActions({
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
 
+    const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
     const [isSigningOut, setIsSigningOut] = useState(false);
     const [error, setError] = useState("");
+
+    const isMenuOpen = Boolean(anchorEl);
+
+    function handleMenuOpen(event: MouseEvent<HTMLButtonElement>) {
+        setAnchorEl(event.currentTarget);
+    }
+
+    function handleMenuClose() {
+        setAnchorEl(null);
+    }
 
     async function handleSignOut() {
         setIsSigningOut(true);
@@ -51,16 +65,70 @@ export default function AuthenticatedActions({
                 alignItems: "center",
             }}
         >
-            <Avatar
+            <IconButton
+                onClick={handleMenuOpen}
+                aria-label="Open account menu"
+                aria-controls={isMenuOpen ? "account-menu" : undefined}
+                aria-haspopup="true"
+                aria-expanded={isMenuOpen ? "true" : undefined}
                 sx={{
-                    width: 32,
-                    height: 32,
-                    bgcolor: "primary.main",
-                    fontSize: 16,
+                    p: 0, 
                 }}
             >
-                {user.username.charAt(0).toUpperCase()}
-            </Avatar>
+                <Avatar
+                    sx={{
+                        width: 32,
+                        height: 32,
+                        bgcolor: "primary.main",
+                        fontSize: 16,
+                        cursor: "pointer",
+                    }}
+                >
+                    {user.username.charAt(0).toUpperCase()}
+                </Avatar>
+            </IconButton>
+
+            <Menu
+                id="account-menu"
+                anchorEl={anchorEl}
+                open={isMenuOpen}
+                onClose={handleMenuClose}
+                anchorOrigin={{
+                    vertical: "bottom",
+                    horizontal: "right",
+                }}
+                transformOrigin={{
+                    vertical: "top",
+                    horizontal: "right",
+                }}
+                slotProps={{
+                    paper: {
+                        sx: {
+                            mt: 1,
+                            minWidth: 160,
+                            borderRadius: 2,
+                        },
+                    },
+                }}
+            >
+                <MenuItem
+                    component={RouterLink}
+                    to="/profile"
+                    onClick={handleMenuClose}
+                >
+                    Profile
+                </MenuItem>
+
+                {user.isSuperAdmin && (
+                    <MenuItem
+                        component={RouterLink}
+                        to="/super-admin"
+                        onClick={handleMenuClose}
+                    >
+                        Super Admin
+                    </MenuItem>
+                )}
+            </Menu>
 
             <Typography
                 variant="body2"

@@ -50,7 +50,7 @@ export default function SignUpForm() {
                 username: normalizedUsername,
                 password,
             });
-            navigate("/signin");
+            navigate("/sign-in");
         } catch (err) {
             setError(err instanceof Error ? err.message : "Sign up failed.");
         } finally {
@@ -104,7 +104,7 @@ export default function SignUpForm() {
 
             <Typography variant="body2" align="center">
                 Already have an account?{" "}
-                <Link component={RouterLink} to="/signin">
+                <Link component={RouterLink} to="/sign-in">
                     Sign In
                 </Link>
             </Typography>

@@ -17,8 +17,8 @@ export default function App() {
 
       <Routes>
         <Route path="/" element={<HomePage />}></Route>
-        <Route path="/signup" element={<SignUpPage />}></Route>
-        <Route path="/signin" element={<SignInPage />}></Route>
+        <Route path="/sign-up" element={<SignUpPage />}></Route>
+        <Route path="/sign-in" element={<SignInPage />}></Route>
       </Routes>
     </Box>
   );

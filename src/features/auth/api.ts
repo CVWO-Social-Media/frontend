@@ -1,7 +1,7 @@
 import type { SignUpRequest, SignInRequest, User } from "./types";
 
 export async function signUp(data: SignUpRequest): Promise<User> {
-    const response = await fetch("/api/v1/auth/signup", {
+    const response = await fetch("/api/v1/auth/sign-up", {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
@@ -26,7 +26,7 @@ export async function signUp(data: SignUpRequest): Promise<User> {
 }
 
 export async function signIn(data: SignInRequest): Promise<User> {
-    const response = await fetch("/api/v1/auth/signin", {
+    const response = await fetch("/api/v1/auth/sign-in", {
         method: "POST",
         headers: {
             "Content-Type": "application/json",

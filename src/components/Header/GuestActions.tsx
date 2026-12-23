@@ -6,7 +6,7 @@ export default function GuestActions() {
         <Stack direction="row" spacing={2}>
             <Button
                 component={Link}
-                to="/signin"
+                to="/sign-in"
                 variant="text"
             >
                 Sign In
@@ -14,7 +14,7 @@ export default function GuestActions() {
 
             <Button
                 component={Link}
-                to="/signup"
+                to="/sign-up"
                 variant="contained"            
             >
                 Sign Up
