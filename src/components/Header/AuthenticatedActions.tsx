@@ -122,10 +122,10 @@ export default function AuthenticatedActions({
                 {user.isSuperAdmin && (
                     <MenuItem
                         component={RouterLink}
-                        to="/super-admin"
+                        to="/admin"
                         onClick={handleMenuClose}
                     >
-                        Super Admin
+                        Admin
                     </MenuItem>
                 )}
             </Menu>
