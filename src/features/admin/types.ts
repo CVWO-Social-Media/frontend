@@ -22,3 +22,13 @@ export type TopicDialogProps = AdminSectionProps & {
     onClose: () => void;
     onSaved: (message: string) => void;
 };
+
+export type TopicAdminUser = {
+    id: number;
+    username: string;
+};
+
+export type TopicAdminDialogProps = AdminSectionProps & {
+    topic: Topic;
+    onClose: () => void;
+};

@@ -1,4 +1,4 @@
-import type { Topic, TopicInput } from "./types";
+import type { Topic, TopicAdminUser, TopicInput } from "./types";
 
 const base = "/api/v1/admin/topics";
 
@@ -64,4 +64,25 @@ export async function updateTopic(id: number, input: Partial<TopicInput>): Promi
 
 export async function deleteTopic(id: number): Promise<void> {
     await request("/" + id, { method: "DELETE" });
+}
+
+export async function listTopicAdmins(id: number, signal?: AbortSignal): Promise<TopicAdminUser[]> {
+    const response = await request(`/${id}/admins`, { signal });
+    return response.json();
+}
+
+export async function searchTopicAdminCandidates(
+    id: number, search: string, signal?: AbortSignal
+): Promise<TopicAdminUser[]> {
+    const query = encodeURIComponent(search.trim())
+    const response = await request(`/${id}/admin-candidates?search=${query}`, { signal })
+    return response.json()
+}
+
+export async function assignTopicAdmin(id: number, userId: number): Promise<void> {
+    await request(`/${id}/admins/${userId}`, { method: "PUT" })
+}
+
+export async function removeTopicAdmin(id: number, userId: number): Promise<void> {
+    await request(`/${id}/admins/${userId}`, { method: "DELETE" })
 }
