@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 
 import {
@@ -16,6 +15,7 @@ import {
 import { AccessError, listTopics, messageOf } from "../topicApi";
 import type { AdminSectionProps, Topic, TopicAction } from "../types";
 
+import TopicAdminsDialog from "./TopicAdminsDialog";
 import TopicDialog from "./TopicDialog";
 
 const date = new Intl.DateTimeFormat("en-GB", {
@@ -29,6 +29,7 @@ export default function TopicAdmin({ onDenied }: AdminSectionProps) {
     const [search, setSearch] = useState("");
     const [revision, setRevision] = useState(0);
     const [action, setAction] = useState<TopicAction | null>(null);
+    const [adminTopic, setAdminTopic] = useState<Topic | null>(null);
     const [error, setError] = useState("");
     const [notice, setNotice] = useState("");
 
@@ -218,7 +219,18 @@ export default function TopicAdmin({ onDenied }: AdminSectionProps) {
                                 <Stack
                                     direction="row"
                                     spacing={1}
+                                    useFlexGap
+                                    sx={{
+                                        flexWrap: "wrap",
+                                    }}
                                 >
+                                    <Button
+                                        aria-label={`Manage admins for ${topic.name}`}
+                                        onClick={() => setAdminTopic(topic)}
+                                    >
+                                        Manage admins
+                                    </Button>
+
                                     <Button
                                         onClick={() => setAction({
                                             kind: "edit",
@@ -243,6 +255,15 @@ export default function TopicAdmin({ onDenied }: AdminSectionProps) {
                     </Paper>
                 )}
             </Stack>
+
+            {adminTopic && (
+                <TopicAdminsDialog
+                    key={adminTopic.id}
+                    topic={adminTopic}
+                    onClose={() => setAdminTopic(null)}
+                    onDenied={onDenied}
+                />
+            )}
 
             {action && (
                 <TopicDialog

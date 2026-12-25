@@ -28,7 +28,7 @@ export type TopicAdminUser = {
     username: string;
 };
 
-export type TopicAdminDialogProps = AdminSectionProps & {
+export type TopicAdminsDialogProps = AdminSectionProps & {
     topic: Topic;
     onClose: () => void;
 };
